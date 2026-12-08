@@ -1,0 +1,33 @@
+seqgate — Attribution & Data Provenance Notice
+==============================================
+
+Copyright (c) 2026 Bramante Biologics Corporation
+Licensed under the MIT License (see LICENSE).
+
+1. Upstream Code Attribution (MIT License)
+------------------------------------------
+Portions of the overhang selector, utility, matrix analysis, and graph-clique
+selection modules (`src/seqgate/overhang_selector.py`,
+`src/seqgate/utils/data_utils.py`, `src/seqgate/utils/biotools.py`, and
+`src/seqgate/utils/clique_methods.py`) originate from the open-source
+`tatapov` and `goldenhinges` packages developed by the Edinburgh Genome Foundry
+(https://github.com/Edinburgh-Genome-Foundry/tatapov,
+https://github.com/Edinburgh-Genome-Foundry/GoldenHinges), distributed under
+the MIT License.
+
+2. Experimental Ligation Fidelity Data Citations
+------------------------------------------------
+The nine ligation count matrices bundled in `src/seqgate/resources/`
+(`T4_01h_25C.csv`, `T4_18h_25C.csv`, `T4_01h_37C.csv`, `T4_18h_37C.csv`,
+`BsaI-HFv2.csv`, `BsmBI-v2.csv`, `BbsI-HF.csv`, `Esp3I.csv`, and `SapI.csv`)
+contain empirical ligation frequency data from New England Biolabs:
+
+- Potapov et al. (2018). "Comprehensive Profiling of Four Base Overhang
+  Ligation Fidelity by T4 DNA Ligase and Application to DNA Assembly."
+  ACS Synthetic Biology, 7(11): 2665-2674.
+  DOI: 10.1021/acssynbio.8b00333
+
+- Pryor et al. (2020). "Enabling one-pot Golden Gate assemblies of
+  unprecedented complexity using data-optimized assembly design."
+  PLOS ONE, 15(9): e0238592.
+  DOI: 10.1371/journal.pone.0238592

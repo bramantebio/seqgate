@@ -1,0 +1,90 @@
+[project]
+name = "seqgate"
+version = "0.1.0"
+description = "Golden Gate assembly overhang selection and ligation fidelity optimization"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Bramante Biologics", email = "support@bramantebio.com" },
+]
+keywords = [
+    "golden-gate",
+    "dna-assembly",
+    "synthetic-biology",
+    "overhangs",
+    "ligase-fidelity",
+    "bioinformatics",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Typing :: Typed",
+]
+dependencies = [
+    "networkx>=3.0",
+    "numpy>=1.24",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+cpsat = [
+    "ortools>=9.11",
+]
+plot = [
+    "matplotlib>=3.8",
+]
+all = [
+    "matplotlib>=3.8",
+    "ortools>=9.11",
+]
+
+[project.urls]
+Homepage = "https://bramantebio.com/tools/golden-gate"
+Repository = "https://github.com/bramantebio/seqgate"
+Issues = "https://github.com/bramantebio/seqgate/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/seqgate"]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.11",
+    "pandas-stubs>=2.0",
+    "pytest>=8.0",
+    "ruff>=0.8",
+    "types-networkx>=3.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+show_error_codes = true
+warn_unreachable = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["ortools.*", "matplotlib.*", "tqdm"]
+ignore_missing_imports = true
